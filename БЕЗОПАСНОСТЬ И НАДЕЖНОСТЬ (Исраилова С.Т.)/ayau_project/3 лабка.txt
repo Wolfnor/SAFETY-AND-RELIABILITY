@@ -1,0 +1,83 @@
+# 1 ЗАДАНИЕ. Шифрование / расшифрование строки
+# enc -функция ШИФРОВАНИЯ
+# t- текст, который нужно зашифровать
+# k - ключ
+# r(result) - строка для результата шифрования
+# j- индекс для перебора символов ключа
+# c - текущий символ текста
+
+abc = "абвгдеёжзийклмнопрстуфхцчшщъыьэюя" \
+      "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ" \
+      "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 "
+
+def enc(t, k):
+    r = ""
+    j = 0
+    for c in t:
+        if c in abc:
+            r += abc[(abc.index(c) + abc.index(k[j % len(k)])) % len(abc)]
+            j += 1
+        else:
+            r += c
+    return r
+
+
+# dec- функция РАСШИФРОВАНИЯ
+#r - результат расшифровки
+# j - индекс ключ
+# c -текущий символ зашифрованного текста
+def dec(t, k):
+    r = ""
+    j = 0
+    for c in t:
+        if c in abc:
+            r += abc[(abc.index(c) - abc.index(k[j % len(k)])) % len(abc)]
+            j += 1
+        else:
+            r += c
+    return r
+
+t = "Привет мир, Аяулым! 123"
+k = "ключ"
+
+e = enc(t, k)
+d = dec(e, k)
+
+print(e)
+print(d)
+
+
+
+
+
+
+# 2 задание 
+# Алфавит
+abc = "абвгдеёжзийклмнопрстуфхцчшщъыьэюя" \
+      "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ" \
+      "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 "
+
+def enc(t, k):
+    r = ""
+    j = 0
+    for c in t:
+        if c in abc:
+            r += abc[(abc.index(c) + abc.index(k[j % len(k)])) % len(abc)]
+            j += 1
+        else:
+            r += c
+    return r
+
+# имя файла — просто так
+in_file = "text.txt"
+out_file = "text.txt.enc"
+
+key = input("Введите ключ: ")
+
+with open(in_file, "r", encoding="utf-8") as f:
+    text = f.read()
+
+with open(out_file, "w", encoding="utf-8") as f:
+    f.write(enc(text, key))
+
+print("Файл зашифрован")
